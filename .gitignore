@@ -1,0 +1,14 @@
+# Secrets — NEVER commit these
+cli/.cli_config.php
+cli/.cli_broker.env
+cli/.cli_broker_sign.key
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+*.swp

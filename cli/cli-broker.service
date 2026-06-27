@@ -1,0 +1,24 @@
+[Unit]
+Description=example.com CLI PTY broker (loopback)
+After=network.target
+
+[Service]
+Type=simple
+# Runs the shell as this user. 'nginx' = same low-priv user as the web stack
+# (recommended). Change to 'youruser' only if you deliberately want a
+# sudo-capable console exposed behind the web auth.
+User=nginx
+Group=nginx
+EnvironmentFile=/var/www/httpty/cli/.cli_broker.env
+ExecStart=/usr/bin/python3 /var/www/httpty/cli/cli_broker.py
+Restart=on-failure
+RestartSec=2
+
+# Hardening: the broker only needs loopback networking and a shell.
+NoNewPrivileges=false
+ProtectSystem=full
+PrivateTmp=no
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,27 @@
+<?php
+/**
+ * Copy to .cli_config.php (chmod 640, owner nginx:nginx) and fill in.
+ * Generate values with:  php cli/setup.php
+ *
+ * Dot-prefixed -> already blocked from direct web access by the nginx
+ * "hidden files" rule, same as .chat_config.php.
+ */
+return [
+    // username => password_hash(PASSWORD_DEFAULT)
+    'users' => [
+        'admin' => '$2y$10$REPLACE_WITH_password_hash_OUTPUT',
+    ],
+
+    // Loopback PTY broker. Must match CLI_BROKER_TOKEN in .cli_broker.env.
+    'broker_url'   => 'http://127.0.0.1:8766',
+    'broker_token' => 'REPLACE_WITH_64_HEX_CHARS',
+
+    // Pinned long-term public key of the broker (base64 raw P-256 point).
+    // The broker logs this at startup ("cli_broker pin: ..."); paste it here.
+    // The browser trusts the E2E handshake only if this key signed it.
+    'broker_sign_pub' => 'REPLACE_WITH_BROKER_PIN_FROM_STARTUP_LOG',
+
+    // Long-poll seconds. Keep < edge/Cloudflare proxy timeout and < PHP
+    // max_execution_time. 25 is comfortable.
+    'poll_seconds' => 25,
+];
